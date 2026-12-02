@@ -1,0 +1,102 @@
+TAVARO DISPLAY / FAMILY GUIDE
+Version 2.100
+
+OPEN THE TESTER
+Open Tavaro-Type-Tester.html in a browser and type directly into the colour panel.
+Choose a weight to change the editor and the character specimen. Compare weights
+repeats your words in all four cuts at the same size. Each cut is embedded in
+the HTML, so the tester works offline.
+
+FONT BEHAVIOUR
+Uppercase T is 10% wider than the original v2.000 drawing. Its crossbar extends
+equally to either side of the stem. All four WOFFs match letter heights by default.
+Enable ss02 for natural heights and ss01 for the wordmark A. Both features can
+be used together. The tester and its downloads use the same font binaries.
+
+CASE AND LETTERFORMS
+Type Aa to pair a triangular capital A with a single-storey a.
+The capital follows Priority 3. The lowercase a, o and v adapt Priority 1 at
+the new x-height. Lowercase t and r draw on Priority 5. All 26 lowercase letters
+now have their own outlines. The rounded b/d/p/q bowls, open e, arched h/m/n,
+dotted i/j and curved g/y descenders keep product names readable in mixed case.
+
+To recreate the Priority 1 wordmark, enter TAVARO, choose ExtraBold, keep
+tracking at zero, switch off Match letter heights and enable Wordmark A. This stylistic set (ss01) substitutes
+only the uppercase A. Lowercase a keeps its single-storey form in either height setting.
+
+WEIGHTS
+400  Regular     The most open counters and lightest strokes in the family.
+500  Medium      A firmer outline for mixed-case collection names.
+700  Bold        More emphasis for short titles and labels.
+800  ExtraBold   Closest to the mass and spacing of the source wordmark.
+Each cut is a static WOFF 1.0 webfont with TrueType outlines. Each weight has
+its own outlines and spacing. Widths can change when switching weights.
+
+METRICS AND COVERAGE
+Family Tavaro Display, version 2.100. Upright, expanded proportions.
+1,000 units per em. Default letter height 700. Natural cap height 700, x-height 510. Typographic ascent
+900, descent -220, line gap 0. Each weight maps 109 Unicode characters.
+A–Z, a–z, numerals, standard ASCII punctuation, space and nonbreaking space,
+plus £ × – — ‘ ’ “ ” • … € ₹ ™. Accented letters and Indic scripts use fallback.
+The tester identifies characters outside the font’s coverage.
+
+WEBSITE SETUP
+Place the four font files beside your stylesheet and use the rules below.
+Use the .tavaro class for mixed-case text. Assign .tavaro-wordmark to TAVARO
+for the Priority 1 appearance. For a page that uses only one weight, include
+just its @font-face declaration and use that weight on the element.
+
+@font-face {
+  font-family: "Tavaro Display";
+  src: url("./TavaroDisplay-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tavaro Display";
+  src: url("./TavaroDisplay-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tavaro Display";
+  src: url("./TavaroDisplay-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tavaro Display";
+  src: url("./TavaroDisplay-ExtraBold.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.tavaro {
+  font-family: "Tavaro Display", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  font-kerning: normal;
+  letter-spacing: 0;
+}
+
+.natural-heights {
+  font-feature-settings: "ss02" 1;
+}
+
+.tavaro-wordmark {
+  font-family: "Tavaro Display", sans-serif;
+  font-weight: 800;
+  font-feature-settings: "ss01" 1, "ss02" 1;
+  font-kerning: normal;
+  letter-spacing: 0;
+}
+
+<h1 class="tavaro">Tavaro</h1>
+<span class="tavaro-wordmark">TAVARO</span>
